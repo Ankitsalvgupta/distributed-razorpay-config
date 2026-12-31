@@ -40,6 +40,12 @@ spring:
               uri: ${OPERATIONS_SERVICE_URI:lb://operations-service}
               predicates:
                 - Path=/webhook/**
+---
+
+spring:
+  config:
+    activate:
+      on-profile: k8s
 
 jwt:
   secret-key: ${SECRET_KEY}
